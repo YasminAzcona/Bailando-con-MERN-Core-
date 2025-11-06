@@ -16,9 +16,9 @@ const modeloCancion = mongoose.Schema({
     },
     anioLanzamiento: {
       type: Number,
-      required : [true, "Elnaño debe ser entre 1900 y 2025"],
-      minlength : [1900, "No es posible"],
-      maxlength : [2025, "No es posible"]
+      required : [true, "El año debe ser entre 1900 y 2025"],
+      min : [1900, "No es posible"],
+      max: [2025, "No es posible"]
     },
     genero: {
       type: String,
@@ -28,9 +28,9 @@ const modeloCancion = mongoose.Schema({
   { timestamps: true }
 );
 
-const cancion= mongoose.model("cancion", modeloCancion)
+const Cancion= mongoose.model("cancion", modeloCancion)
 
-export default cancion;
+export {Cancion, modeloCancion};
 
 
 
